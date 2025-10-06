@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melissa Tamez - Product Manager Resume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#1e40af',
+                        'secondary-gray': '#f3f4f6',
+                        'accent-yellow': '#fde047',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .skill-button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        .skill-button:hover {
+            opacity: 0.8;
+            transform: translateY(-1px);
+        }
+        .highlighted-achievement {
+            border-left: 4px solid #1e40af; /* primary-blue */
+            background-color: #eef2ff; /* Light blue background */
+            padding-left: 1rem;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-secondary-gray p-4 sm:p-8 font-sans text-gray-800">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-xl p-6 md:p-10">
+        
+        <!-- Header -->
+        <header class="pb-6 border-b-4 border-primary-blue mb-8">
+            <h1 class="text-4xl font-bold text-primary-blue mb-1">Melissa Tamez</h1>
+            <h2 class="text-xl font-medium text-gray-600 mb-4">Strategic Product & Operations Leader</h2>
+            <div class="flex flex-wrap text-sm text-gray-500">
+                <span class="mr-4">mtamez5@gmail.com</span>
+                <span class="mr-4">(210) 365-4528</span>
+                <span>San Antonio, TX</span>
+            </div>
+        </header>
+
+        <!-- Summary -->
+        <section class="mb-8">
+            <h3 class="text-2xl font-semibold mb-3 border-b-2 pb-1 text-primary-blue">Profile Summary</h3>
+            <p class="leading-relaxed text-gray-700">
+                A strategic and results-oriented leader with 10+ years of operational excellence, translating C-Suite vision into tactical execution and cross-functional product alignment to scale organizational impact. Proven ability to develop and implement product strategies, remove delivery roadblocks, and optimize workflows to ensure products and releases are launched correctly and on schedule. Critically assess and leverage AI-powered tools to streamline product workflows, analyze market insights, and make creative recommendations to expand product base and vision. Act as a central strategic liaison, collecting and analyzing feedback from global stakeholders and customers to shape requirements, features, and end products.
+            </p>
+        </section>
+
+        <!-- Core Competencies (Interactive Filter) -->
+        <section class="mb-8">
+            <h3 class="text-2xl font-semibold mb-3 border-b-2 pb-1 text-primary-blue">Core Competencies <span class="text-base font-normal text-gray-500 ml-2">(Click to filter experience)</span></h3>
+            <div id="skills-container" class="flex flex-wrap gap-2">
+                <button data-skill="s-strategy" class="skill-button bg-primary-blue text-white px-3 py-1 rounded-full text-sm hover:bg-primary-blue/90">Product Strategy & Roadmap Development</button>
+                <button data-skill="s-lifecycle" class="skill-button bg-primary-blue text-white px-3 py-1 rounded-full text-sm hover:bg-primary-blue/90">Product Lifecycle Management (PRD & Launch)</button>
+                <button data-skill="s-crossfunc" class="skill-button bg-primary-blue text-white px-3 py-1 rounded-full text-sm hover:bg-primary-blue/90">Cross-Functional Team Leadership & Coordination</button>
+                <button data-skill="s-voc" class="skill-button bg-primary-blue text-white px-3 py-1 rounded-full text-sm hover:bg-primary-blue/90">Voice of the Customer (VOC) & Feedback Analysis</button>
+                <button data-skill="s-innovation" class="skill-button bg-primary-blue text-white px-3 py-1 rounded-full text-sm hover:bg-primary-blue/90">Product Innovation & Creative Recommendations</button>
+                <button data-skill="s-market" class="skill-button bg-primary-blue text-white px-3 py-1 rounded-full text-sm hover:bg-primary-blue/90">Market Positioning & Marketing Coordination</button>
+                <button data-skill="s-proc" class="skill-button bg-primary-blue text-white px-3 py-1 rounded-full text-sm hover:bg-primary-blue/90">Checkout/Retail Process Implementation</button>
+            </div>
+        </section>
+
+        <!-- Professional Experience -->
+        <section class="mb-8">
+            <h3 class="text-2xl font-semibold mb-3 border-b-2 pb-1 text-primary-blue">Professional Experience</h3>
+
+            <!-- Job 1 -->
+            <div class="mb-6 p-4 rounded-lg bg-white shadow-lg">
+                <h4 class="text-xl font-bold text-gray-800">Grants Manager / Technical Writer (PM Focus)</h4>
+                <p class="text-sm font-semibold text-gray-600 mb-3">Northside ISD | Jan 2022 – Present</p>
+                <ul id="job1-achievements" class="space-y-3 list-disc ml-5 text-gray-700">
+                    <li data-skills="s-lifecycle s-proc" class="achievement-item">
+                        Led the end-to-end project management and launch of a district-wide application system, optimizing workflows and reporting for 12,000+ staff members. (Maps to: Launching Products, Checkout Processes)
+                    </li>
+                    <li data-skills="s-crossfunc s-strategy" class="achievement-item">
+                        Acted as a central liaison, partnering with cross-functional department heads and senior leaders to align on strategic priorities and ensure data integrity for key district initiatives. (Maps to: Strategy Development, Cross-Functional Leadership)
+                    </li>
+                    <li data-skills="s-lifecycle s-voc" class="achievement-item">
+                        Authored and managed a comprehensive knowledge base of process documentation and support materials, simplifying complex procedures (PRD-adjacent) to increase user adoption. (Maps to: PRD Creation, Feedback Analysis)
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="mb-6 p-4 rounded-lg bg-white shadow-lg">
+                <h4 class="text-xl font-bold text-gray-800">Executive Assistant / Deputy Superintendent (Operational Focus)</h4>
+                <p class="text-sm font-semibold text-gray-600 mb-3">Northside ISD | Sep 2014 - Jan 2022</p>
+                <ul id="job2-achievements" class="space-y-3 list-disc ml-5 text-gray-700">
+                    <li data-skills="s-strategy s-crossfunc" class="achievement-item">
+                        Served as the primary strategic partner for the Deputy Superintendent, managing complex priorities and driving the execution rhythm for high-stakes organizational goals. (Maps to: Strategic Planning, Coordination)
+                    </li>
+                    <li data-skills="s-innovation s-proc" class="achievement-item">
+                        Pioneered and chaired a best-practices committee, establishing new standardized processes that enhanced operational efficiency and collaboration across the district. (Maps to: Creative Recommendations, Process Improvement)
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Job 3 - UPDATED -->
+            <div class="mb-6 p-4 rounded-lg bg-white shadow-lg">
+                <h4 class="text-xl font-bold text-gray-800">Marketing Coordinator (Product Focus)</h4>
+                <p class="text-sm font-semibold text-gray-600 mb-3">US Global Investors | Dec 2005 - May 2012</p>
+                <ul id="job3-achievements" class="space-y-3 list-disc ml-5 text-gray-700">
+                    <li data-skills="s-market s-lifecycle" class="achievement-item">
+                        Coordinated the production and delivery of compliant communications and promotional materials across multiple departments and external vendors, ensuring accurate product positioning for market release. (Maps to: Marketing Coordination, Launch Positioning)
+                    </li>
+                    <li data-skills="s-voc s-strategy" class="achievement-item">
+                        Analyzed client engagement and Assets Under Management (AUM) data to inform corporate marketing initiatives and business development strategies, directly reporting strategic insights to the CEO. (Maps to: Strategy Development, VOC/Feedback)
+                    </li>
+                    <li data-skills="s-lifecycle s-proc" class="achievement-item">
+                        Managed the marketing budget, vendors, and conference set up to control the cost and quality of external communication assets, functioning as an internal project owner for delivery. (Maps to: Lifecycle/Execution, Process Implementation)
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Education & Technical Proficiencies -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <h3 class="text-2xl font-semibold mb-3 border-b-2 pb-1 text-primary-blue">Education</h3>
+                <p class="font-bold">Master of Business Administration</p>
+                <p>Texas A&M University-San Antonio</p>
+                <p class="mt-3 font-bold">Bachelor of Arts, Communication</p>
+                <p>Texas A&M University-San Antonio</p>
+            </div>
+            <div>
+                <h3 class="text-2xl font-semibold mb-3 border-b-2 pb-1 text-primary-blue">Technical Proficiencies</h3>
+                <ul class="list-disc ml-5 text-gray-700">
+                    <li>**Product Tools:** Trello (Project Management), Google Workspace, Microsoft Office Suite</li>
+                    <li>**AI Integration:** AI-Powered Tools for Workflow Automation & Analysis</li>
+                    <li>**Collaboration:** Google Meet, Zoom, Slack</li>
+                    <li>**Creative:** Adobe Creative Suite, Canva</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const skillButtons = document.querySelectorAll('.skill-button');
+            const achievementItems = document.querySelectorAll('.achievement-item');
+
+            // Function to reset all highlights and buttons to their default blue state
+            const resetHighlights = () => {
+                achievementItems.forEach(item => {
+                    item.classList.remove('highlighted-achievement');
+                });
+                skillButtons.forEach(button => {
+                    // Reset to default blue state
+                    button.classList.remove('bg-accent-yellow', 'text-gray-900');
+                    button.classList.add('bg-primary-blue', 'text-white');
+                });
+            };
+
+            skillButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const skillId = button.getAttribute('data-skill');
+                    
+                    // Check if the button is currently active (yellow)
+                    const isActive = button.classList.contains('bg-accent-yellow');
+
+                    // 1. Reset everything first (this handles deactivation if isActive is true)
+                    resetHighlights();
+
+                    if (!isActive) {
+                        // 2. Activate the clicked button (yellow)
+                        button.classList.remove('bg-primary-blue', 'text-white');
+                        button.classList.add('bg-accent-yellow', 'text-gray-900');
+
+                        // 3. Highlight relevant achievements
+                        achievementItems.forEach(item => {
+                            const itemSkills = item.getAttribute('data-skills');
+                            // Check if the achievement's data-skills string contains the skillId
+                            if (itemSkills && itemSkills.includes(skillId)) {
+                                item.classList.add('highlighted-achievement');
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Set initial state for skill buttons
+            resetHighlights();
+        });
+    </script>
+
+</body>
+</html>
