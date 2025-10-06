@@ -1,0 +1,255 @@
+<!-- Chosen Palette: Calm Neutrals -->
+<!-- Application Structure Plan: The SPA is designed as an interactive dashboard. The primary structure features a header with key stats, an interactive "Competencies" grid that acts as a filter control, and a "Career Timeline" for professional experience. This dashboard approach was chosen over a linear document to allow non-linear exploration, enabling a busy recruiter to instantly filter and view evidence for the specific skills they value most. The user flow is: 1) See high-level stats. 2) Click a skill. 3) See relevant experience highlighted in the timeline. This is more engaging and efficient than reading a static document. -->
+<!-- Visualization & Content Choices: 1) Report Info: Core Competencies -> Goal: Organize/Filter -> Viz: Interactive Button Grid (HTML/Tailwind) -> Interaction: onClick filter -> Justification: More engaging than a list and serves as the primary navigation. 2) Report Info: Professional Experience -> Goal: Show Change/Evidence -> Viz: Vertical Timeline (HTML/Tailwind) -> Interaction: Highlights based on filter -> Justification: Visually represents career progression and connects experience to skills effectively. 3) Report Info: Key Stats (10+ years, MBA) -> Goal: Inform -> Viz: KPI Cards (HTML/Tailwind) -> Interaction: None -> Justification: Grabs immediate attention. All visualizations are built with HTML/CSS to avoid SVG/Mermaid dependencies. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melissa Tamez | Interactive Resume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4;
+            color: #3a3a3a;
+        }
+        .skill-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            user-select: none;
+        }
+        .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .skill-card.active {
+            background-color: #4a5568;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .timeline-item .achievement {
+            transition: background-color 0.3s ease, opacity 0.3s ease;
+            opacity: 0.5;
+            list-style-type: disc;
+            margin-left: 1.5rem;
+        }
+        .timeline-item .achievement.highlight {
+            background-color: #e0e7ff; /* light blue background on highlight */
+            opacity: 1;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        .timeline-line {
+            width: 2px;
+            background-color: #d1d5db;
+        }
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            background-color: #ffffff;
+            border: 2px solid #4a5568;
+        }
+        .timeline-content {
+            padding: 1.5rem;
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto max-w-5xl p-4 sm:p-6 md:p-12">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">Melissa Tamez</h1>
+            <h2 class="text-xl md:text-2xl text-gray-600 mt-2">Strategic Product & Operations Leader</h2>
+            <div class="mt-4 text-gray-500 text-sm flex justify-center items-center flex-wrap gap-x-6 gap-y-2">
+                <span>(210) 365-4528</span>
+                &bull;
+                <span>mtamez5@gmail.com</span>
+                &bull;
+                <span>San Antonio, TX (CST)</span>
+            </div>
+        </header>
+
+        <section class="mb-12 p-6 bg-white rounded-xl shadow-sm">
+            <h3 class="text-lg font-semibold text-gray-700 mb-3 text-center">Profile Summary</h3>
+            <p class="text-center text-gray-600 leading-relaxed max-w-3xl mx-auto">
+                A strategic and results-oriented leader with 10+ years of operational excellence, translating C-Suite vision into tactical execution and cross-functional product alignment to scale organizational impact. Proven ability to develop and implement product strategies, remove delivery roadblocks, and optimize workflows to ensure products and releases are launched correctly and on schedule.
+            </p>
+        </section>
+
+        <section id="competencies" class="mb-16">
+             <div class="text-center mb-8">
+                <h3 class="text-2xl font-bold text-gray-800">Core Competencies</h3>
+                <p class="text-gray-500 mt-1">Click a skill to see relevant experience highlighted in the timeline below.</p>
+            </div>
+            <div id="skills-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="skill-card p-4 bg-white rounded-lg shadow-sm text-center cursor-pointer" data-skill="strategy">
+                    <p class="font-semibold text-gray-700">Product Strategy & Roadmap Development</p>
+                </div>
+                <div class="skill-card p-4 bg-white rounded-lg shadow-sm text-center cursor-pointer" data-skill="lifecycle">
+                    <p class="font-semibold text-gray-700">Product Lifecycle Management</p>
+                </div>
+                <div class="skill-card p-4 bg-white rounded-lg shadow-sm text-center cursor-pointer" data-skill="leadership">
+                    <p class="font-semibold text-gray-700">Cross-Functional Team Leadership</p>
+                </div>
+                <div class="skill-card p-4 bg-white rounded-lg shadow-sm text-center cursor-pointer" data-skill="voc">
+                    <p class="font-semibold text-gray-700">Voice of the Customer (VOC)</p>
+                </div>
+                <div class="skill-card p-4 bg-white rounded-lg shadow-sm text-center cursor-pointer" data-skill="innovation">
+                    <p class="font-semibold text-gray-700">Product Innovation</p>
+                </div>
+                <div class="skill-card p-4 bg-white rounded-lg shadow-sm text-center cursor-pointer" data-skill="marketing">
+                    <p class="font-semibold text-gray-700">Market Positioning</p>
+                </div>
+                <div class="skill-card p-4 bg-white rounded-lg shadow-sm text-center cursor-pointer" data-skill="process">
+                    <p class="font-semibold text-gray-700">Checkout/Retail Process</p>
+                </div>
+                 <div class="skill-card p-4 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg text-center cursor-pointer" data-skill="all">
+                    <p class="font-semibold text-gray-500">Show All</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="text-center mb-12">
+                <h3 class="text-2xl font-bold text-gray-800">Career Timeline</h3>
+            </div>
+            <div class="relative">
+                <div class="timeline-line absolute h-full top-0 left-1/2 -translate-x-1/2 hidden md:block"></div>
+                
+                <!-- Job 1: Grants Manager / Technical Writer (Right Side) -->
+                <div class="timeline-item mb-12">
+                    <div class="flex items-start md:justify-center">
+                        <div class="hidden md:block w-1/2"></div>
+                        <div class="timeline-dot rounded-full z-10 absolute left-2 md:relative md:-translate-x-1/2"></div>
+                        <div class="w-full md:w-1/2 md:pl-8 ml-8 md:ml-0">
+                            <div class="timeline-content">
+                                <p class="text-sm text-gray-500">Jan 2022 – Present</p>
+                                <h4 class="font-bold text-lg text-gray-800 mt-1">Grants Manager / Technical Writer</h4>
+                                <p class="font-semibold text-gray-600 mb-4">Northside ISD</p>
+                                <ul class="space-y-3 text-sm">
+                                    <li class="achievement p-2 rounded-md" data-skills="lifecycle process">Led the end-to-end project management and launch of a district-wide application system, optimizing workflows and reporting for 12,000+ staff members.</li>
+                                    <li class="achievement p-2 rounded-md" data-skills="leadership strategy">Acted as a central liaison, partnering with cross-functional department heads and senior leaders to align on strategic priorities.</li>
+                                    <li class="achievement p-2 rounded-md" data-skills="voc lifecycle">Authored and managed a comprehensive knowledge base of process documentation, simplifying complex procedures (PRD-adjacent) to increase user adoption.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 2: Executive Assistant / Deputy Superintendent (Left Side) -->
+                <div class="timeline-item mb-12">
+                    <div class="flex items-start md:justify-center flex-row-reverse">
+                        <div class="hidden md:block w-1/2"></div>
+                        <div class="timeline-dot rounded-full z-10 absolute left-2 md:relative md:-translate-x-1/2"></div>
+                        <div class="w-full md:w-1/2 md:pr-8 ml-8 md:ml-0 md:text-right">
+                            <div class="timeline-content">
+                                <p class="text-sm text-gray-500">Sep 2014 - Jan 2022</p>
+                                <h4 class="font-bold text-lg text-gray-800 mt-1">Executive Assistant / Deputy Superintendent</h4>
+                                <p class="font-semibold text-gray-600 mb-4">Northside ISD</p>
+                                <ul class="space-y-3 text-sm md:pl-8">
+                                    <li class="achievement p-2 rounded-md" data-skills="strategy leadership">Served as the primary strategic partner for the Deputy Superintendent, managing complex priorities and driving the execution rhythm for high-stakes organizational goals.</li>
+                                    <li class="achievement p-2 rounded-md" data-skills="innovation process">Pioneered and chaired a best-practices committee, establishing new standardized processes that enhanced operational efficiency and collaboration across the district.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 3: Marketing Coordinator (Right Side) -->
+                <div class="timeline-item mb-12">
+                    <div class="flex items-start md:justify-center">
+                        <div class="hidden md:block w-1/2"></div>
+                        <div class="timeline-dot rounded-full z-10 absolute left-2 md:relative md:-translate-x-1/2"></div>
+                        <div class="w-full md:w-1/2 md:pl-8 ml-8 md:ml-0">
+                            <div class="timeline-content">
+                                <p class="text-sm text-gray-500">Dec 2005 - May 2012</p>
+                                <h4 class="font-bold text-lg text-gray-800 mt-1">Marketing Coordinator</h4>
+                                <p class="font-semibold text-gray-600 mb-4">US Global Investors</p>
+                                <ul class="space-y-3 text-sm">
+                                    <li class="achievement p-2 rounded-md" data-skills="marketing lifecycle leadership">Coordinated the production and delivery of compliant marketing assets, managing collaboration across designers, Legal, and the CEO's office to ensure accurate product positioning.</li>
+                                    <li class="achievement p-2 rounded-md" data-skills="voc strategy">Analyzed client engagement and Assets Under Management (AUM) data to inform corporate marketing and business development strategies.</li>
+                                    <li class="achievement p-2 rounded-md" data-skills="lifecycle process">Managed the marketing budget, vendors, and conference set up to control cost and quality, functioning as an internal project owner for delivery.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> 
+        </section>
+
+        <!-- Education & Technical Proficiencies -->
+        <section id="footer-details" class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-16 p-6 bg-white rounded-xl shadow-sm">
+            <div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Education</h3>
+                <p class="font-semibold text-gray-700">Master of Business Administration</p>
+                <p class="text-gray-600 mb-3">Texas A&M University-San Antonio</p>
+                <p class="font-semibold text-gray-700">Bachelor of Arts, Communication</p>
+                <p class="text-gray-600">Texas A&M University-San Antonio</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Technical Proficiencies</h3>
+                <ul class="list-disc list-inside space-y-1 text-gray-600">
+                    <li>Product & Project Tools: Trello (Jira/Trello-like experience), Google Workspace</li>
+                    <li>Strategy & Analysis: AI-Powered Tools for Workflow Automation & Analysis</li>
+                    <li>Collaboration: Google Meet, Zoom, Slack</li>
+                </ul>
+            </div>
+        </section>
+
+    </div> 
+
+    <script>
+        const skills = document.querySelectorAll('.skill-card');
+        const achievements = document.querySelectorAll('.achievement');
+        let activeSkill = null;
+
+        const resetHighlights = () => {
+            achievements.forEach(a => {
+                a.classList.remove('highlight');
+            });
+            skills.forEach(s => {
+                s.classList.remove('active');
+                s.classList.remove('bg-gray-700', 'text-white');
+                if (s.dataset.skill !== 'all') {
+                    s.classList.add('bg-white', 'text-gray-700');
+                }
+            });
+            activeSkill = null;
+        };
+
+        skills.forEach(skillCard => {
+            skillCard.addEventListener('click', () => {
+                const skillId = skillCard.dataset.skill;
+
+                if (activeSkill === skillId || skillId === 'all') {
+                    // Deactivate or reset
+                    resetHighlights();
+                    return;
+                }
+
+                // New skill selected
+                resetHighlights();
+                activeSkill = skillId;
+                skillCard.classList.add('active');
+
+                achievements.forEach(achievement => {
+                    const achievementSkills = achievement.dataset.skills;
+                    if (achievementSkills && achievementSkills.includes(skillId)) {
+                        achievement.classList.add('highlight');
+                    }
+                });
+            });
+        });
+
+        // Initial setup for 'Show All' to look inactive but still be clickable
+        document.querySelector('[data-skill="all"]').addEventListener('click', resetHighlights);
+    </script>
+</body>
+</html>
